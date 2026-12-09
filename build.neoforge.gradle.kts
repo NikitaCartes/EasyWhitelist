@@ -90,7 +90,7 @@ tasks.named("processResources") {
 }
 
 tasks.jar {
-    from("LICENSE")
+    from(rootProject.file("LICENSE"))
 }
 
 tasks.register<Copy>("collectJars") {

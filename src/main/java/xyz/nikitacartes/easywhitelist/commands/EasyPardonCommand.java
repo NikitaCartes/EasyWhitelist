@@ -4,8 +4,13 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
 import xyz.nikitacartes.easywhitelist.integrations.Permissions;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
+//? if >=26.4 {
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.word;
+//?} else {
+/*import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static com.mojang.brigadier.arguments.StringArgumentType.word;
+*///?}
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 import static xyz.nikitacartes.easywhitelist.integrations.Permissions.ADMINS;

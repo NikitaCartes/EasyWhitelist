@@ -2,7 +2,7 @@ plugins {
     id("dev.kikugie.stonecutter")
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
-stonecutter active "26.1-fabric"
+stonecutter active "26.4-fabric"
 
 stonecutter parameters {
     constants.match(current.project.substringAfterLast('-'), "fabric", "neoforge")

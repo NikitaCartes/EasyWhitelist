@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("net.fabricmc.fabric-loom") version "1.17.20"
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 
@@ -51,8 +51,12 @@ dependencies {
 
     implementation(fabricApi.module("fabric-command-api-v2", property("fabric_version").toString()))
     implementation(fabricApi.module("fabric-api-base", property("fabric_version").toString()))
-
-    implementation("me.lucko:fabric-permissions-api:${property("fabric_permissions_version")}")
+    // 26.4 uses the standard v1 permission API; older nodes stay on lucko v0
+    if (stonecutter.eval(stonecutter.current.version, ">=26.4")) {
+        implementation(fabricApi.module("fabric-permission-api-v1", property("fabric_version").toString()))
+    } else {
+        implementation("me.lucko:fabric-permissions-api:${property("fabric_permissions_version")}")
+    }
 }
 
 tasks.withType<JavaCompile>().configureEach {
@@ -62,7 +66,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
-    from("LICENSE")
+    from(rootProject.file("LICENSE"))
 }
 
 val modExpansions = mapOf(
@@ -77,7 +81,13 @@ tasks.processResources {
     exclude("META-INF/neoforge.mods.toml", "accesstransformer/**", "accesswidener/easywhitelist.named.accesswidener")
 
     inputs.properties(modExpansions)
-    filesMatching("fabric.mod.json") { expand(modExpansions) }
+    filesMatching("fabric.mod.json") {
+        expand(modExpansions)
+        // 26.4+ does not use lucko fabric-permissions-api-v0
+        if (stonecutter.eval(stonecutter.current.version, ">=26.4")) {
+            filter { if ("fabric-permissions-api-v0" in it) "" else it }
+        }
+    }
     dependsOn("stonecutterGenerate")
 }
 

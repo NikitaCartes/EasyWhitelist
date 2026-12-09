@@ -1,6 +1,6 @@
 plugins {
     id("java")
-    id("fabric-loom") version "1.17.20"
+    id("fabric-loom") version "1.19-SNAPSHOT"
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
 }
 
@@ -62,7 +62,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
-    from("LICENSE")
+    from(rootProject.file("LICENSE"))
 }
 
 val modExpansions = mapOf(

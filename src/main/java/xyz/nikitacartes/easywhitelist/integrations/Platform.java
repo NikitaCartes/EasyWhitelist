@@ -17,20 +17,20 @@ public final class Platform {
         //? if fabric {
         return FabricLoader.getInstance().getConfigDir();
         //?} else
-        /*return FMLPaths.CONFIGDIR.get();*/
+        //return FMLPaths.CONFIGDIR.get();
     }
 
     public static Path gameDir() {
         //? if fabric {
         return FabricLoader.getInstance().getGameDir();
         //?} else
-        /*return FMLPaths.GAMEDIR.get();*/
+        //return FMLPaths.GAMEDIR.get();
     }
 
     public static boolean isModLoaded(String id) {
         //? if fabric {
         return FabricLoader.getInstance().isModLoaded(id);
         //?} else
-        /*return ModList.get().isLoaded(id);*/
+        //return ModList.get().isLoaded(id);
     }
 }

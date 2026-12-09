@@ -1,9 +1,9 @@
-### 1.2.0: Fabric + NeoForge, Minecraft 1.20 - 26.3
+### 1.2.1: Fabric + NeoForge, Minecraft 1.20 - 26.4
 
-Stonecutter multi-version build from one source tree, no behavior changes.
+26.4 support
 
-* Fabric: 1.20 - 26.3
-* NeoForge: 1.21.1 - 26.3
+* Fabric: 1.20 - 26.4
+* NeoForge: 1.21.1 - 26.4
 ---
 
 ### Full Changelog:

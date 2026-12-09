@@ -20,12 +20,12 @@ stonecutter {
             versions("$mc-fabric" to mc).buildscript("build.fabric-obf.gradle.kts")
         }
         // Deobfuscated Fabric: 26.1+ ships Mojang-mapped.
-        listOf("26.1").forEach { mc ->
+        listOf("26.1", "26.4").forEach { mc ->
             versions("$mc-fabric" to mc).buildscript("build.fabric-deobf.gradle.kts")
         }
-        listOf("1.21.1", "1.21.9", "1.21.11", "26.1").forEach { mc ->
+        listOf("1.21.1", "1.21.9", "1.21.11", "26.1", "26.4").forEach { mc ->
             versions("$mc-neoforge" to mc).buildscript("build.neoforge.gradle.kts")
         }
-        vcsVersion = "26.1-fabric"
+        vcsVersion = "26.4-fabric"
     }
 }

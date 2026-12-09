@@ -44,7 +44,7 @@ public class EasyWhitelist {
         //? if >=1.21.9 {
         return new NameAndId(player.getGameProfile());
         //?} else
-        /*return player.getGameProfile();*/
+        //return player.getGameProfile();
     }
 
     public static boolean permissionsLoaded = false;
