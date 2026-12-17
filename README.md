@@ -24,7 +24,7 @@ be use at offline mode.
   }
 ```
 
-5) List of permissions:
+5) List of permissions (Fabric only, NeoForge and Forge check the operator level: 3, or 4 for `easyop` and `easydeop`):
 * `easywhitelist.commands.easywhitelist.root`
   * `easywhitelist.commands.easywhitelist.add`
   * `easywhitelist.commands.easywhitelist.remove`
