@@ -74,7 +74,7 @@ val modExpansions = mapOf(
 
 tasks.processResources {
     // Not for a Fabric jar.
-    exclude("META-INF/neoforge.mods.toml", "accesstransformer/**", "accesswidener/easywhitelist.official.accesswidener")
+    exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta", "accesstransformer/**", "accesswidener/easywhitelist.official.accesswidener")
 
     inputs.properties(modExpansions)
     filesMatching("fabric.mod.json") { expand(modExpansions) }

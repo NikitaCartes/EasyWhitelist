@@ -1,3 +1,7 @@
+### 1.2.2 Minecraft 1.20.1, Forge
+
+* Forge 1.20.1 support
+
 ### 1.2.1 Minecraft 1.20 - 26.4
 
 * Fabric + NeoForge 26.4 support

@@ -71,7 +71,7 @@ tasks.processResources {
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
     // Only the access transformer, at the path neoforge.mods.toml references.
-    exclude("accesstransformer/**", "accesswidener/**", "fabric.mod.json")
+    exclude("META-INF/mods.toml", "pack.mcmeta", "accesstransformer/**", "accesswidener/**", "fabric.mod.json")
     from(atSource) {
         into("META-INF")
         rename { "accesstransformer.cfg" }

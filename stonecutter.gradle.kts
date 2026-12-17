@@ -5,7 +5,18 @@ plugins {
 stonecutter active "26.4-fabric"
 
 stonecutter parameters {
-    constants.match(current.project.substringAfterLast('-'), "fabric", "neoforge")
+    val loader = current.project.substringAfterLast('-')
+    constants.match(loader, "fabric", "neoforge", "forge")
+
+    // Forge 1.20.1 shares the NeoForge code with different loader packages.
+    replacements.string(loader == "forge") {
+        replace("net.neoforged.neoforge.common.NeoForge", "net.minecraftforge.common.MinecraftForge")
+        replace("net.neoforged.neoforge.event.RegisterCommandsEvent", "net.minecraftforge.event.RegisterCommandsEvent")
+        replace("net.neoforged.fml.common.Mod", "net.minecraftforge.fml.common.Mod")
+        replace("net.neoforged.fml.loading.FMLPaths", "net.minecraftforge.fml.loading.FMLPaths")
+        replace("net.neoforged.fml.ModList", "net.minecraftforge.fml.ModList")
+        replace("NeoForge.EVENT_BUS", "MinecraftForge.EVENT_BUS")
+    }
 
     // <1.21.9: NameAndId -> com.mojang.authlib.GameProfile.
     replacements.string(current.parsed < "1.21.9", "!name_and_id") {

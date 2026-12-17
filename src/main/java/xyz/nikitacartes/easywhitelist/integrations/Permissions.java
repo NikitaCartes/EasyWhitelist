@@ -26,7 +26,7 @@ import java.util.function.Predicate;
  * Permission checks for EasyWhitelist commands.
  *   Fabric 26.4+: {@code fabric-permission-api-v1}.
  *   Fabric before 26.4: {@code fabric-permissions-api-v0} (lucko), when it is installed.
- *   NeoForge: vanilla op levels only.
+ *   NeoForge and Forge: vanilla op levels only.
  */
 public class Permissions {
 
